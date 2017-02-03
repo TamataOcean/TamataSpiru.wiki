@@ -1,1 +1,1 @@
-[TamataOcean](http://tamataocean.com)
+For any informations about Tamata Ocean - [contact@tamataocean.com](mailto:contact@tamataocean.com)
