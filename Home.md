@@ -21,6 +21,6 @@
 - Control & Reporting
 - Log activities
 
-Much more information about the selfsufficienty challenge : [TamataOcean](http://tamataocean.com)
-![Spirulina](https://www.dropbox.com/s/7bjp21hw4kiruba/IMG_2832.JPG?dl=0)  
+Much more information about the self-sufficienty challenge : [TamataOcean](http://tamataocean.com)
+![Spirulina](http://www.instagram.com/p/BMZTiTgjaxw/?taken-by=tamataocean)  
 
