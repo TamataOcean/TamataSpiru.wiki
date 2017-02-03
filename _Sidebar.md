@@ -1,3 +1,3 @@
 - Tamata Ocean Purpose
 - Spirulina
-- Sensors Library
+- [Sensors Library](https://github.com/TamataOcean/TamataSpiru/wiki/Sensors-Library)
