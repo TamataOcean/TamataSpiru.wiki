@@ -1,5 +1,5 @@
-#TamataSpiru - DIY Project to make growing Spirulina.
-
+#TamataSpiru - DIY Project to make growing Spirulina #
+Note: This project is a prototype in development progress
 ## Photo Bio Reactor requirements to control water environment : 
 - Temperature control  
 - Light intensity control   
