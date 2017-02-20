@@ -15,6 +15,7 @@ Access with webclient onto http://localhost:8080
 >    
 
 #### config.json
+>    
 Main config file to paramater 
 - General information
 - Alert 
@@ -22,12 +23,14 @@ Main config file to paramater
 - Actors
 
 #### camera.json
+>    
 - Config Raspi Camera
 
 ## Lib
 >    
 
-### ./lib/tamatasensors.js  
+### ./lib/tamatasensors.js
+>      
    Library in charge of managing Sensors and Relays
    - getTemperature()
    - getRed()
@@ -35,6 +38,7 @@ Main config file to paramater
    - getBlue()
 
 ### ./lib/tamataactors.js
+>    
    Library in charge of managing Relays ( Light, Heat, Bubler )
    - setLight(boolean)
    - setBubler(boolean)
@@ -47,5 +51,3 @@ Main config file to paramater
 
 ## views
 >    Front-End interface in ejs.
-
-
