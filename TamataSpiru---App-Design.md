@@ -6,7 +6,7 @@
 ## /config
 >    
 
-#### [config.json](https://github.com/TamataOcean/TamataSpiru/blob/master/config/camera.json)
+#### [config.json](https://github.com/TamataOcean/TamataSpiru/blob/master/config/config.json)
 >    Main config file to paramater General Info, Alerts, Sensors, Actors
 
 #### [camera.json](https://github.com/TamataOcean/TamataSpiru/blob/master/config/camera.json)
