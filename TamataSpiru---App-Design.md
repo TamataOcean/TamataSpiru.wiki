@@ -8,19 +8,19 @@
 
     node Index.js
 
-## Config
+## /config
 >    
 
 #### config.json
-Main config file to paramater General Info, Alerts, Sensors, Actors
+>    Main config file to paramater General Info, Alerts, Sensors, Actors
 
 #### camera.json
-Config Raspi Camera
+>    Config Raspi Camera
 
-## Lib
+## /lib
 >    
 
-### ./lib/tamatasensors.js  
+#### tamatasensors.js  
 Library in charge of managing Sensors and Relays
 >    
    - getTemperature()
@@ -28,7 +28,7 @@ Library in charge of managing Sensors and Relays
    - getGreen()
    - getBlue()
 
-### ./lib/tamataactors.js
+#### tamataactors.js
 Library in charge of managing Relays ( Light, Heat, Bubler )
 >    
    
@@ -36,11 +36,11 @@ Library in charge of managing Relays ( Light, Heat, Bubler )
    - setBubler(boolean)
    - setHeat(boolean) 
 
-## systools
+## /systools
 Scripts uses peer Crontab app to schedule task and recording data
 >    
-   - tamataSpiruCronTab.sh uses peer crontab to get Data from sensors
-   - tamataSpiruTakeSnap.sh uses to take a picture with Raspicam
+   - __tamataSpiruCronTab.sh__ uses peer crontab to get Data from sensors
+   - __tamataSpiruTakeSnap.sh__ uses to take a picture with Raspicam
 
-## views
+## /views
 >    Front-End interface in ejs.
