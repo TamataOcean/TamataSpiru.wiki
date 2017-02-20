@@ -34,8 +34,13 @@ Library in charge of managing Relays ( Light, Heat, Bubler )
 ## /systools
 Scripts uses peer Crontab app to schedule task and recording data
 >    
-   - __tamataSpiruCronTab.sh__ uses peer crontab to get Data from sensors
-   - __tamataSpiruTakeSnap.sh__ uses to take a picture with Raspicam
+   - [tamataSpiruCronTab.sh](https://github.com/TamataOcean/TamataSpiru/blob/master/systools/tamataSpiruCronTab.sh) uses peer crontab to get Data from sensors
+   - [tamataSpiruTakeSnap.sh](https://github.com/TamataOcean/TamataSpiru/blob/master/systools/tamataSpiruTakeSnap.sh) uses to take a picture with Raspicam
 
 ## /views
 >    Front-End interface in ejs.
+   - [indexW3.ejs](https://github.com/TamataOcean/TamataSpiru/blob/master/views/indexW3.ejs) Main page for TamataSpiru WebApp
+   - [dashboard.ejs](https://github.com/TamataOcean/TamataSpiru/blob/master/views/dashboardW3.ejs) Get a view for Kibana Dashboard and Graphics  
+   - [schedW3.ejs](https://github.com/TamataOcean/TamataSpiru/blob/master/views/schedW3.ejs) Scheduling tab On/Off for light, heat, bubler
+   - [alertsW3.ejs](https://github.com/TamataOcean/TamataSpiru/blob/master/views/alertsW3.ejs) Define Alert Max and Min for Temperature, Light...
+   - [remoteW3.ejs](https://github.com/TamataOcean/TamataSpiru/blob/master/views/remoteW3.ejs) Remote acces Tab to Start/Stop actors, take a snapshoot.
