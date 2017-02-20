@@ -1,8 +1,3 @@
-#Installation
->    
-
-#Architecture
->    
 ## Index.js
 >    WebServer in NodeJS, Access with webclient onto http://localhost:8080
 
