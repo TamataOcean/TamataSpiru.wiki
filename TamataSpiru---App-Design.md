@@ -4,48 +4,41 @@
 #Architecture
 >    
 ## Index.js
-WebServer in NodeJS
+>    WebServer in NodeJS, Access with webclient onto http://localhost:8080
 
     node Index.js
-
-Access with webclient onto http://localhost:8080
-
 
 ## Config
 >    
 
 #### config.json
->    
-Main config file to paramater 
-- General information
-- Alert 
-- Sensors
-- Actors
+Main config file to paramater General Info, Alerts, Sensors, Actors
 
 #### camera.json
->    
-- Config Raspi Camera
+Config Raspi Camera
 
 ## Lib
 >    
 
-### ./lib/tamatasensors.js
->      
-   Library in charge of managing Sensors and Relays
+### ./lib/tamatasensors.js  
+Library in charge of managing Sensors and Relays
+>    
    - getTemperature()
    - getRed()
    - getGreen()
    - getBlue()
 
 ### ./lib/tamataactors.js
+Library in charge of managing Relays ( Light, Heat, Bubler )
 >    
-   Library in charge of managing Relays ( Light, Heat, Bubler )
+   
    - setLight(boolean)
    - setBubler(boolean)
    - setHeat(boolean) 
 
 ## systools
->    Scripts uses peer Crontab app to schedule task and recording data
+Scripts uses peer Crontab app to schedule task and recording data
+>    
    - tamataSpiruCronTab.sh uses peer crontab to get Data from sensors
    - tamataSpiruTakeSnap.sh uses to take a picture with Raspicam
 
