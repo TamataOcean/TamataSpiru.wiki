@@ -6,16 +6,16 @@
 ## /config
 >    
 
-#### config.json
+#### [config.json](https://github.com/TamataOcean/TamataSpiru/blob/master/config/camera.json)
 >    Main config file to paramater General Info, Alerts, Sensors, Actors
 
-#### camera.json
+#### [camera.json](https://github.com/TamataOcean/TamataSpiru/blob/master/config/camera.json)
 >    Config Raspi Camera
 
 ## /lib
 >    
 
-#### tamatasensors.js  
+#### [tamatasensors.js](https://github.com/TamataOcean/TamataSpiru/blob/master/lib/tamatasensors.js)  
 Library in charge of managing Sensors and Relays
 >    
    - getTemperature()
@@ -23,7 +23,7 @@ Library in charge of managing Sensors and Relays
    - getGreen()
    - getBlue()
 
-#### tamataactors.js
+#### [tamataactors.js](https://github.com/TamataOcean/TamataSpiru/blob/master/lib/tamataactors.js)
 Library in charge of managing Relays ( Light, Heat, Bubler )
 >    
    
