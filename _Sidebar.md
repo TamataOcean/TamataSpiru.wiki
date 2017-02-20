@@ -1,2 +1,3 @@
 - [Tamata Spiru Project](https://github.com/TamataOcean/TamataSpiru/wiki)
-- [Sensors Library](https://github.com/TamataOcean/TamataSpiru/wiki/Sensors-Library)
+- [Raspi Config](https://github.com/TamataOcean/TamataSpiru/wiki/Config-:-Cool-Board)
+- [CoolBoard Config](https://github.com/TamataOcean/TamataSpiru/wiki/Config-Raspberry-Pi-3)
