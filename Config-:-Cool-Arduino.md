@@ -10,7 +10,7 @@ ArduinoBoard get Red, Green, Blue data from Spirulina Color
 
 ##Program for CoolCo Board
 ### CoolBoard Code 
->   [Cool_TamataSpiru.ino](https://github.com/TamataOcean/TamataSpiru/blob/master/ARDUINO/Cool_TamataSpiru.ino) is connecting to Local Wifi network (more info here __CoolCo Software Design__). Getting datas from weather, sending them in JSON format to Raspberry Broker. Raspberry is in charge to concat Arduino Data and CoolCo Data to send them to the database.
+>   [Cool_TamataSpiru.ino](https://github.com/TamataOcean/TamataSpiru/blob/master/ARDUINO/Cool_TamataSpiru.ino) is connecting to Local Wifi network (more info here [CoolCo Software Design](https://github.com/TamataOcean/TamataSpiru/wiki/CoolCo-Architecture-Design)). Getting datas from weather, sending them in JSON format to Raspberry Broker. Raspberry is in charge to concat Arduino Data and CoolCo Data to send them to the database.
 
 ###Arduino Software config 
 >   
