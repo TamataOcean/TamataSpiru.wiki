@@ -51,21 +51,21 @@
 
 ### hostpad : sudo nano /etc/hostapd/hostapd.conf
 >     
-# This is the name of the WiFi interface we configured above
-interface=wlan0
+    # This is the name of the WiFi interface we configured above
+    interface=wlan0
 
-# This is the name of the network
-ssid=SSID_NAME
-#driver=nl80211
-hw_mode=g
-channel=6
-macaddr_acl=0
-auth_algs=1
-ignore_broadcast_ssid=0
-wpa=2
-wpa_key_mgmt=WPA-PSK
-wpa_passphrase=password
-rsn_pairwise=CCMP
+    # This is the name of the network
+    ssid=SSID_NAME
+    #driver=nl80211
+    hw_mode=g
+    channel=6
+    macaddr_acl=0
+    auth_algs=1
+    ignore_broadcast_ssid=0
+    wpa=2
+    wpa_key_mgmt=WPA-PSK
+    wpa_passphrase=password
+    rsn_pairwise=CCMP
 
 ###dnsmasq : sudo nano /etc/dnsmasq.conf
 >     
