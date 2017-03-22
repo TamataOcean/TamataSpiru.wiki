@@ -69,8 +69,8 @@
 
 ###dnsmasq : sudo nano /etc/dnsmasq.conf
 >     
-    interface=wlan1
-    dhcp-range=192.168.200.100,192.168.200.200,255.255.255.0,12h
+    interface=wlan0
+    dhcp-range=172.16.10.1, 172.16.10.12,255.255.0.0,12h
 
 ###iptables : sudo nano /etc/sysctl.conf
 >     
@@ -85,38 +85,19 @@
 ###Network Interface : sudo vi /etc/network/interfaces
 >     
     allow-hotplug eth0
-    auto eth0
-    iface eth0 inet dhcp
-    pre-up wpa_supplicant -B w -D wext -i eth0 -c /etc/wpa.conf
-    post-down killall -q wpa_supplicant
+    iface eth0 inet static
+    address 172.16.10.135
+    netmask 255.255.0.0
+    gateway 172.16.0.1
+
     allow-hotplug wlan0
-    iface wlan0 inet static
-    address 192.168.200.1
-    netmask 255.255.255.0
-    network 192.168.200.0
-    broadcast 192.168.200.255
-    up iptables-restore < /etc/iptables.ipv4.nat
+    iface wlan0 inet manual
+    #    wpa-conf /etc/wpa_supplicant/wpa_supplicant.conf
 
 ###Reboot Raspberry + Launch Service :
 >     
     sudo service dnsmasq start
     sudo service hostapd start
-
-#### --------- Not Working... So.. !!!
->     
-###sudo nano /etc/dhcpcd.conf 
->     
-    denyinterfaces wlan0
-
-
-###sudo nano /etc/network/interfaces
->     
-    allow-hotplug wlan0  
-    iface wlan0 inet static  
-    address 172.24.1.1
-    netmask 255.255.255.0
-    network 172.24.1.0
-    broadcast 172.24.1.255
 
 ###wpa-conf /etc/wpa_supplicant/wpa_supplicant.conf
 >     
