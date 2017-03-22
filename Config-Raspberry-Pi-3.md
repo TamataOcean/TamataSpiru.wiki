@@ -26,23 +26,23 @@
      apt-get install mosquitto 
      apt-get install mosquitto-clients
 
-#Define Network Static IP
+# Define Network Static IP
 >      
-###sudo vi /etc/network/interfaces
+### sudo vi /etc/network/interfaces
     iface eth0 inet static
     address 172.16.10.125
     netmask 255.255.0.0
     gateway 172.16.0.1
 
-#Save SD Card
+# Save SD Card
 >     
-###PUSH ( Sav SD Card to Img ): 
+### PUSH ( Sav SD Card to Img ): 
     dd if=/dev/sdb of=TamataRaspiModel_V1.img
-###PULL ( Install Img onto a SD Card ) : 
+### PULL ( Install Img onto a SD Card ) : 
     dd if=TamataRaspiModel_V1.img of=/dev/sdb
 
 
-#Wifi Access Point Configuration for Raspberry Pi 3    
+# Wifi Access Point Configuration for Raspberry Pi 3    
 >     
 [Process explained here](http://hardware-libre.fr/2014/02/raspberry-pi-creer-un-point-dacces-wifi/)    
 >     
