@@ -15,7 +15,7 @@
 >     npm install raspicam
 
 # MOSQUITTO Server & Client Install
-##Install
+## Install
 >     
      sudo apt-get install mosquitto
      wget http://repo.mosquitto.org/debian/mosquitto-repo.gpg.key
@@ -33,6 +33,7 @@
      start on net-device-up
      respawn
      exec /usr/sbin/mosquitto -c /etc/mosquitto/mosquitto.conf
+
 # Define Network Static IP
 >      
 ### sudo vi /etc/network/interfaces
