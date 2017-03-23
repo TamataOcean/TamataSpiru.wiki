@@ -1,4 +1,4 @@
-# Integrate Oxygen % Into Spiruline Environement : 
+# Oxygen % Into Spiruline Environement : 
 La teneur en oxygène du milieu de
 culture en équilibre avec l'air atmosphérique est donnée par la formule approchée
 suivante: 
