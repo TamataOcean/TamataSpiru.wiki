@@ -15,6 +15,7 @@
 >     npm install raspicam
 
 # MOSQUITTO Server & Client Install
+##Install
 >     
      sudo apt-get install mosquitto
      wget http://repo.mosquitto.org/debian/mosquitto-repo.gpg.key
@@ -25,7 +26,13 @@
      apt-get update 
      apt-get install mosquitto 
      apt-get install mosquitto-clients
-
+## To test - Run  Mosquitto on start-up
+     vi /etc/init/mosquitto.conf
+     
+     description "Mosquitto MQTT broker"
+     start on net-device-up
+     respawn
+     exec /usr/sbin/mosquitto -c /etc/mosquitto/mosquitto.conf
 # Define Network Static IP
 >      
 ### sudo vi /etc/network/interfaces
