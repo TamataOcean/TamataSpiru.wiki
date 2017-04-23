@@ -41,6 +41,8 @@
     address 172.16.10.125
     netmask 255.255.0.0
     gateway 172.16.0.1
+>      To get routing on gateway
+### sudo route default gw 192.168.1.1
 
 # Save SD Card
 >     
