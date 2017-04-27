@@ -3,7 +3,7 @@
 #### Editing crontab to programme every / ? min collecting data  
 >     crontab -e  
 >     */1 * * * * /home/pi/node/tamataspiru/systools/crontabDataOut.sh >> /home/pi/node/tamataspiru/systools/logDataOut.txt
-
+___
 # Install NODEJS / NPM
 #### NodeJs ( Version = )  
 >     curl -sL https://deb.nodesource.com/setup_7.x | sudo -E bash -  
@@ -12,7 +12,7 @@
 >     npm install i2c
 >     npm install lodash
 >     npm install raspicam
-
+___
 # MOSQUITTO Server & Client Install
 >     
      sudo apt-get install mosquitto
@@ -24,57 +24,64 @@
      apt-get update 
      apt-get install mosquitto 
      apt-get install mosquitto-clients
-    
+___
 # Save SD Card
 >     
 ### PUSH ( Sav SD Card to Img ): 
     dd if=/dev/sdb of=TamataRaspiModel_V1.img
 ### PULL ( Install Img onto a SD Card ) : 
     dd if=TamataRaspiModel_V1.img of=/dev/sdb
-
+___
 # Wifi Access Point Configuration for Raspberry Pi 3    
 >     
 [Process explained here](http://hardware-libre.fr/2014/02/raspberry-pi-creer-un-point-dacces-wifi/)    
-Interresting command :
-lsusb : Get Usb interface connected, result : 
-    USB Wifi Antenna    : Bus 001 Device 012: ID 2001:3d04 D-Link Corp.
-    Raspberry Wifi Card : Bus 001 Device 009: ID 0424:ec00 Standard Microsystems Corp. SMSC9512/9514 Fast Ethernet Adapter
-ifup    - Getting up wlan0 / wlan1 / eth0 
-ifdown  - Getting down wlan0 / wlan1 / eth0 
-sudo service dhcpcd restart - Getting update from /etc/network/interfaces config
-sudo service dnsmasq restart - Getting update from /etc/dnsmasq.conf
-sudo hostapd /etc/hostapd/hostapd.conf - Launch Access Point service
-sudo iptables -t nat -S - Getting iptables Info, should see :
-    -P PREROUTING ACCEPT
-    -P INPUT ACCEPT
-    -P OUTPUT ACCEPT
-    -P POSTROUTING ACCEPT
-    -A POSTROUTING -o wlan1 -j MASQUERADE
- 
-sudo iptables -S - Getting status from iptable routing, should see : 
-    -P INPUT ACCEPT
-    -P FORWARD ACCEPT
-    -P OUTPUT ACCEPT
-    -A FORWARD -i wlan1 -o wlan0 -m state --state RELATED,ESTABLISHED -j ACCEPT
-    -A FORWARD -i wlan0 -o wlan1 -j ACCEPT
+Interresting command : 
+- lsusb : Get Usb interface connected, result :  
+>     USB Wifi Antenna    : Bus 001 Device 012: ID 2001:3d04 D-Link Corp. 
+>     Raspberry Wifi Card : Bus 001 Device 009: ID 0424:ec00 Standard Microsystems Corp. SMSC9512/9514 Fast Ethernet Adapter 
+- Getting up wlan0 / wlan1 / eth0 
+>     ifup 
+- Getting down wlan0 / wlan1 / eth0 
+>     ifdown
+- Getting update from /etc/network/interfaces config  
+>     sudo service dhcpcd restart
+- Getting update from /etc/dnsmasq.conf 
+>     sudo service dnsmasq restart
+- Launch Access Point service   
+>     sudo hostapd /etc/hostapd/hostapd.conf
+- Getting iptables Info
+>     sudo iptables -t nat -S
+>     - P PREROUTING ACCEPT 
+>     - P INPUT ACCEPT
+>     - P OUTPUT ACCEPT
+>     - P POSTROUTING ACCEPT
+>     - A POSTROUTING -o wlan1 -j MASQUERADE
+  
+>     sudo iptables -S - Getting status from iptable routing, should see : 
+>     -P INPUT ACCEPT
+>     -P FORWARD ACCEPT
+>     -P OUTPUT ACCEPT
+>     -A FORWARD -i wlan1 -o wlan0 -m state --state RELATED,ESTABLISHED -j ACCEPT
+>     -A FORWARD -i wlan0 -o wlan1 -j ACCEPT  
+  
 Issue ( if getting error message "RTNETLINK answers: Operation not possible due to RF-kill" )
-    rfkill list all - Getting status from Wifi Access 
-    0: phy0: Wireless LAN
-	 Soft blocked: no
-     Hard blocked: no
-    2: hci0: Bluetooth
-    Soft blocked: no
-    Hard blocked: no
-    3: phy2: Wireless LAN
-    Soft blocked: no
-    Hard blocked: no
-    sudo rfkill unblock all
+>     rfkill list all - Getting status from Wifi Access 
+>     0: phy0: Wireless LAN
+>         Soft blocked: yes
+>         Hard blocked: no
+>     2: hci0: Bluetooth
+>         Soft blocked: no
+>         Hard blocked: no
+>     3: phy2: Wireless LAN
+>         Soft blocked: yes
+>         Hard blocked: no  
+ To unblock them 
+>     sudo rfkill unblock all
 	
 ## Install DHCP / AccessPoint / Routing app.
 >     
     sudo apt-get install hostapd iptables dnsmasq
 
-##################################################
 ## Configure Hostapd programme ( In charge of mounting Local Access Point ) 
 ### hostpad : sudo nano /etc/hostapd/hostapd.conf
 >     
@@ -100,7 +107,6 @@ Issue ( if getting error message "RTNETLINK answers: Operation not possible due 
     # Use AES, instead of TKIP
     rsn_pairwise=CCMP   
 
-################################################## 
 ## Config IpTable & Nat routing. Routing table configuration to route TCP packet from local (wlan0) to internet network (wlan1)
 ###iptables : sudo nano /etc/sysctl.conf
 >     
@@ -113,7 +119,6 @@ Issue ( if getting error message "RTNETLINK answers: Operation not possible due 
 >     sudo iptables -A FORWARD -i wlan0 -o eth0 -j ACCEPT
 >     sudo sh -c "iptables-save > /etc/iptables.ipv4.nat"
 
-##################################################
 ## Configuring dnsmasq for local IP allocation
 ### dnsmasq : sudo nano /etc/dnsmasq.conf
 Using Wlan0 to manage Local Wifi network. You can use eth0 / wlan1 instead.
@@ -129,7 +134,6 @@ Using Wlan0 to manage Local Wifi network. You can use eth0 / wlan1 instead.
     # Send an empty WPAD option. This may be REQUIRED to get windows 7 to behave. (  )[Process explained here](https://www.pi-point.co.uk/documentation/)
     #dhcp-option=252,"\n"
 
-##################################################  
 ## Define Network Static IP
 >      
 ### sudo vi /etc/network/interfaces
@@ -137,9 +141,9 @@ Using Wlan0 to manage Local Wifi network. You can use eth0 / wlan1 instead.
     address 172.16.10.125
     netmask 255.255.0.0
     gateway 172.16.0.1
-    ####################
-    # Tamata AP CONFIG #
-    ####################
+    ###################
+    # Local AP CONFIG #
+    ###################
     allow-hotplug wlan0
     iface wlan0 inet static
     address 10.10.0.1
@@ -149,7 +153,7 @@ Using Wlan0 to manage Local Wifi network. You can use eth0 / wlan1 instead.
     #    wpa-conf /etc/wpa_supplicant/wpa_supplicant.conf
 
     ######################
-    # Dielette Wifi Conf #
+    # Internet Wifi Conf #
     ######################
     allow-hotplug wlan1
     iface wlan1 inet manual
