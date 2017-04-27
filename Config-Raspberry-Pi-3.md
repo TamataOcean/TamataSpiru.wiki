@@ -25,14 +25,14 @@
      apt-get install mosquitto 
      apt-get install mosquitto-clients
     
-#Save SD Card
+# Save SD Card
 >     
-###PUSH ( Sav SD Card to Img ): 
+### PUSH ( Sav SD Card to Img ): 
     dd if=/dev/sdb of=TamataRaspiModel_V1.img
-###PULL ( Install Img onto a SD Card ) : 
+### PULL ( Install Img onto a SD Card ) : 
     dd if=TamataRaspiModel_V1.img of=/dev/sdb
 
-#Wifi Access Point Configuration for Raspberry Pi 3    
+# Wifi Access Point Configuration for Raspberry Pi 3    
 >     
 [Process explained here](http://hardware-libre.fr/2014/02/raspberry-pi-creer-un-point-dacces-wifi/)    
 Interresting command :
@@ -57,7 +57,19 @@ sudo iptables -S - Getting status from iptable routing, should see :
     -P OUTPUT ACCEPT
     -A FORWARD -i wlan1 -o wlan0 -m state --state RELATED,ESTABLISHED -j ACCEPT
     -A FORWARD -i wlan0 -o wlan1 -j ACCEPT
-
+Issue ( if getting error message "RTNETLINK answers: Operation not possible due to RF-kill" )
+    rfkill list all - Getting status from Wifi Access 
+    0: phy0: Wireless LAN
+	 Soft blocked: no
+     Hard blocked: no
+    2: hci0: Bluetooth
+    Soft blocked: no
+    Hard blocked: no
+    3: phy2: Wireless LAN
+    Soft blocked: no
+    Hard blocked: no
+    sudo rfkill unblock all
+	
 ## Install DHCP / AccessPoint / Routing app.
 >     
     sudo apt-get install hostapd iptables dnsmasq
@@ -102,8 +114,8 @@ sudo iptables -S - Getting status from iptable routing, should see :
 >     sudo sh -c "iptables-save > /etc/iptables.ipv4.nat"
 
 ##################################################
-##Configuring dnsmasq for local IP allocation
-###dnsmasq : sudo nano /etc/dnsmasq.conf
+## Configuring dnsmasq for local IP allocation
+### dnsmasq : sudo nano /etc/dnsmasq.conf
 Using Wlan0 to manage Local Wifi network. You can use eth0 / wlan1 instead.
 >     
     interface=wlan0
@@ -118,7 +130,7 @@ Using Wlan0 to manage Local Wifi network. You can use eth0 / wlan1 instead.
     #dhcp-option=252,"\n"
 
 ##################################################  
-##Define Network Static IP
+## Define Network Static IP
 >      
 ### sudo vi /etc/network/interfaces
     iface eth0 inet static
@@ -148,7 +160,7 @@ Using Wlan0 to manage Local Wifi network. You can use eth0 / wlan1 instead.
     wpa-conf /etc/wpa_supplicant/wpa_supplicant.conf
     up iptables-restore < /etc/iptables.ipv4.nat
 
-###Reboot Raspberry + Launch Service :
+### Reboot Raspberry + Launch Service :
 >     
     sudo service dnsmasq start
     sudo service hostapd start
