@@ -34,6 +34,12 @@ ___
 ___
 # Wifi Access Point Configuration for Raspberry Pi 3    
 >     
+**Important** : If your are not connecting any USBEthernet/wifi adapter, wlan0 corresponding of embedded Wifi card. Else ( if you are using "usb antenna", wlan0 is for "antenna" & wlan1 for embedded wifi card... to set default wlan0 for embedded wifi ( NOT TESTED )
+Is it possible to set wlan{number} for wireless card by MAC address ( _ifconfig_ to see them) . It needs to add rule to /etc/udev/rules.d/70-persistent-net.rules file. For example:
+>     SUBSYSTEM=="net", ACTION=="add", DRIVERS=="?*", ATTR{address}=="b8:27:eb:53:4d:fd", ATTR{dev_id}=="0x0", ATTR{type}=="1", KERNEL=="wlan*", NAME="wlan0"
+MAC address can be reached by ifconfig command.
+
+
 [Process explained here](http://hardware-libre.fr/2014/02/raspberry-pi-creer-un-point-dacces-wifi/)    
 Interresting command : 
 - lsusb : Get Usb interface connected, result :  
