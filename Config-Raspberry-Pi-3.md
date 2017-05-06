@@ -113,16 +113,16 @@ Issue ( if getting error message "RTNETLINK answers: Operation not possible due 
     # Use AES, instead of TKIP
     rsn_pairwise=CCMP   
 
-## Config IpTable & Nat routing. Routing table configuration to route TCP packet from local (wlan0) to internet network (wlan1)
+## Config IpTable & Nat routing. Routing table configuration to route TCP packet from local (wlan1) to internet network (wlan0). __Note__ : Embedded Wifi adapter will get wlan0 interface if no usb wifi card is pluged.
 ###iptables : sudo nano /etc/sysctl.conf
 >     
     net.ipv4.ip_forward=1
     sudo sh –c “echo 1 > /proc/sys/net/ipv4/ip_forward” 
 
-#### iptables :
->     sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
->     sudo iptables -A FORWARD -i eth0 -o wlan0 -m state --state RELATED,ESTABLISHED -j ACCEPT
->     sudo iptables -A FORWARD -i wlan0 -o eth0 -j ACCEPT
+### iptables
+>     sudo iptables -t nat -A POSTROUTING -o wlan0 -j MASQUERADE 
+>     sudo iptables -A FORWARD -i wlan0 -o wlan1 -m state --state RELATED,ESTABLISHED -j ACCEPT 
+>     sudo iptables -A FORWARD -i wlan1 -o wlan0 -j ACCEPT
 >     sudo sh -c "iptables-save > /etc/iptables.ipv4.nat"
 
 ## Configuring dnsmasq for local IP allocation
