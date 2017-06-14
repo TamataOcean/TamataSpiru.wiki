@@ -12,6 +12,8 @@ ___
 If problem with proxy config
 >     npm config set registry http://registry.npmjs.org/ --global
 
+Install Npm Packages : 
+>     npm install winston
 >     npm install mqtt
 >     npm install i2c
 >     npm install lodash
