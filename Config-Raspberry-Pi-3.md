@@ -39,7 +39,9 @@ ___
 ### PULL ( Install Img onto a SD Card ) : 
     dd if=TamataRaspiModel_V1.img of=/dev/sdb
 ___
-# Wifi Access Point Configuration for Raspberry Pi 3    
+# Wifi Access Point Configuration for Raspberry Pi 3   
+>      wget -q https://git.io/voEUQ -O /tmp/raspap && bash /tmp/raspap  
+
 >     
 **Important** : If your are not connecting any USBEthernet/wifi adapter, wlan0 corresponding of embedded Wifi card. Else ( if you are using "usb antenna", wlan0 is for "antenna" & wlan1 for embedded wifi card... to set default wlan0 for embedded wifi ( NOT TESTED )
 Is it possible to set wlan{number} for wireless card by MAC address ( _ifconfig_ to see them) . It needs to add rule to /etc/udev/rules.d/70-persistent-net.rules file. For example:
