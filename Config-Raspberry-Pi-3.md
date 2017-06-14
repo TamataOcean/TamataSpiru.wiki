@@ -9,6 +9,10 @@ ___
 >     curl -sL https://deb.nodesource.com/setup_7.x | sudo -E bash -  
 >     sudo apt install nodejs  
 #### NPM Package Install 'V.O.O1'
+If problem with proxy config
+>     npm config set registry http://registry.npmjs.org/ --global
+
+>     npm install mqtt
 >     npm install i2c
 >     npm install lodash
 >     npm install raspicam
