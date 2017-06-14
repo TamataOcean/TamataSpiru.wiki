@@ -40,7 +40,14 @@ ___
     dd if=TamataRaspiModel_V1.img of=/dev/sdb
 ___
 # Wifi Access Point Configuration for Raspberry Pi 3   
+Excellent soft to make Router, AP & Security administration : <https://github.com/billz/raspap-webgui>
+
 >      wget -q https://git.io/voEUQ -O /tmp/raspap && bash /tmp/raspap  
+to configure, take a look on : <https://github.com/billz/raspap-webgui#quick-installer>
+to stop & start AP : 
+>      sudo service hostapd stop
+>      sudo service hostapd start
+
 
 >     
 **Important** : If your are not connecting any USBEthernet/wifi adapter, wlan0 corresponding of embedded Wifi card. Else ( if you are using "usb antenna", wlan0 is for "antenna" & wlan1 for embedded wifi card... to set default wlan0 for embedded wifi ( NOT TESTED )
