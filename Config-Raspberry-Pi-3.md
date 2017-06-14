@@ -14,6 +14,7 @@ If problem with proxy config
 
 Install Npm Packages : 
 >     npm install winston
+>     npm install winston-logrotate
 >     npm install mqtt
 >     npm install i2c
 >     npm install lodash
