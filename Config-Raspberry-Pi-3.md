@@ -3,6 +3,7 @@
 #### Editing crontab to programme every / ? min collecting data  
 >     crontab -e  
 >     */1 * * * * /home/pi/node/tamataspiru/systools/crontabDataOut.sh >> /home/pi/node/tamataspiru/systools/logDataOut.txt
+>     0 */1 * * * ntpdate pool.ntp.org
 ___
 # Install NODEJS / NPM
 #### NodeJs ( Version = )  
@@ -31,6 +32,10 @@ ___
      apt-get update 
      apt-get install mosquitto 
      apt-get install mosquitto-clients
+___
+# Set auto Time 
+>    sudo apt-get ntpdate 
+
 ___
 # Save SD Card
 >     
