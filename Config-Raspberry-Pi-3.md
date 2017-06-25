@@ -1,5 +1,39 @@
-# Install Script
-### /home/pi/node/tamataspiru/systools
+# Install Raspbian from SD card & Image push
+Getting image onto : [Raspbian Repo](https://www.raspberrypi.org/downloads/)   
+
+# Config Minimum with raspi-config
+>     sudo raspi_config
+### activate vnc & ssh
+### config resolution screen for vnc
+
+# Wifi Access Point Configuration for Raspberry Pi 3   
+Excellent soft to make Router, AP & Security administration : <https://github.com/billz/raspap-webgui>
+
+>      wget -q https://git.io/voEUQ -O /tmp/raspap && bash /tmp/raspap  
+to configure, take a look on : <https://github.com/billz/raspap-webgui#quick-installer>
+to stop & start AP : 
+>      sudo service hostapd stop
+>      sudo service hostapd start
+>     
+**Important** : If your are not connecting any USBEthernet/wifi adapter, wlan0 corresponding of embedded Wifi card. Else ( if you are using "usb antenna", wlan0 is for "antenna" & wlan1 for embedded wifi card... to set default wlan0 for embedded wifi ( NOT TESTED )
+Is it possible to set wlan{number} for wireless card by MAC address ( _ifconfig_ to see them) . It needs to add rule to /etc/udev/rules.d/70-persistent-net.rules file. For example:
+>     SUBSYSTEM=="net", ACTION=="add", DRIVERS=="?*", ATTR{address}=="b8:27:eb:53:4d:fd", ATTR{dev_id}=="0x0", ATTR{type}=="1", KERNEL=="wlan*", NAME="wlan0"
+MAC address can be reached by ifconfig command.
+
+[Process explained here](http://hardware-libre.fr/2014/02/raspberry-pi-creer-un-point-dacces-wifi/) 
+
+# Install TamataSpiru Scripts
+### Make Specific directory from /home/pi
+>     mkdir node
+>     mkdir node/tamataspiru  
+>     cd /home/pi/node/tamataspiru
+
+### Git initialization
+>     git init
+### Getting package 
+>     git pull https://github.com/TamataOcean/TamataSpiru.git master
+
+### Configuring DataSend frequency
 #### Editing crontab to programme every / ? min collecting data  
 >     crontab -e  
 >     */1 * * * * /home/pi/node/tamataspiru/systools/crontabDataOut.sh >> /home/pi/node/tamataspiru/systools/logDataOut.txt
@@ -44,24 +78,7 @@ ___
 ### PULL ( Install Img onto a SD Card ) : 
     dd if=TamataRaspiModel_V1.img of=/dev/sdb
 ___
-# Wifi Access Point Configuration for Raspberry Pi 3   
-Excellent soft to make Router, AP & Security administration : <https://github.com/billz/raspap-webgui>
-
->      wget -q https://git.io/voEUQ -O /tmp/raspap && bash /tmp/raspap  
-to configure, take a look on : <https://github.com/billz/raspap-webgui#quick-installer>
-to stop & start AP : 
->      sudo service hostapd stop
->      sudo service hostapd start
-
-
->     
-**Important** : If your are not connecting any USBEthernet/wifi adapter, wlan0 corresponding of embedded Wifi card. Else ( if you are using "usb antenna", wlan0 is for "antenna" & wlan1 for embedded wifi card... to set default wlan0 for embedded wifi ( NOT TESTED )
-Is it possible to set wlan{number} for wireless card by MAC address ( _ifconfig_ to see them) . It needs to add rule to /etc/udev/rules.d/70-persistent-net.rules file. For example:
->     SUBSYSTEM=="net", ACTION=="add", DRIVERS=="?*", ATTR{address}=="b8:27:eb:53:4d:fd", ATTR{dev_id}=="0x0", ATTR{type}=="1", KERNEL=="wlan*", NAME="wlan0"
-MAC address can be reached by ifconfig command.
-
-
-[Process explained here](http://hardware-libre.fr/2014/02/raspberry-pi-creer-un-point-dacces-wifi/)    
+   
 Interresting command : 
 - lsusb : Get Usb interface connected, result :  
 >     USB Wifi Antenna    : Bus 001 Device 012: ID 2001:3d04 D-Link Corp. 
