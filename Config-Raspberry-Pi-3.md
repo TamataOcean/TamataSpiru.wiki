@@ -80,6 +80,9 @@ ___
 ___
    
 Interresting command : 
+- set the date
+>     date MMDDHHmmAA
+
 - lsusb : Get Usb interface connected, result :  
 >     USB Wifi Antenna    : Bus 001 Device 012: ID 2001:3d04 D-Link Corp. 
 >     Raspberry Wifi Card : Bus 001 Device 009: ID 0424:ec00 Standard Microsystems Corp. SMSC9512/9514 Fast Ethernet Adapter 
