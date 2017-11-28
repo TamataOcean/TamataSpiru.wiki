@@ -12,17 +12,17 @@ Note: This project is a prototype in development progress
 - Light intensity, UV, IR, 
 - Color RGB  
 - Transfert data by JSON export.  
-![DataState](https://www.dropbox.com/s/7lk5vo0h5ys49pe/ScreenshotHome.png)
+![RealTime Data](https://github.com/TamataOcean/TamataSpiru/blob/master/img/ScreenshotHome.png)
 
 ## Webserver to enable remote control.
 - Control Check State & Alert configuration
 - Dashboard Access
-![Alerting](https://www.dropbox.com/s/leyj3lpar12ayay/ScreenshotAlert.png)
+![Alerting](https://github.com/TamataOcean/TamataSpiru/blob/master/img/ScreenshotAlert.png)
 
 ## System task Scheduling.
 - Control & Reporting
 - Log activities
-![Scheduling](https://www.dropbox.com/s/dh2u6lieb4z6xiu/ScreenshotSched.png)
+![Scheduling](https://github.com/TamataOcean/TamataSpiru/blob/master/img/ScreenshotSched.png)
 
 
 Much more information about the self-sufficienty challenge : [TamataOcean](http://tamataocean.com)
