@@ -7,6 +7,9 @@ Note: This project is a prototype in development progress
 
   
 ## Data Collecting from sensors.
+
+![Spiruline Data](https://github.com/TamataOcean/TamataSpiru/blob/master/img/DataSpiru.png)
+
 - Temperature In/Out  
 - Atmospheric Pressure  
 - Light intensity, UV, IR, 
