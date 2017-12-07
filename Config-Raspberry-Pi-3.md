@@ -75,8 +75,10 @@ ___
 >     
 ### PUSH ( Sav SD Card to Img ): 
     dd if=/dev/sdb of=TamataRaspiModel_V1.img
-### PULL ( Install Img onto a SD Card ) : 
-    dd if=TamataRaspiModel_V1.img of=/dev/sdb
+### PULL ( Install Img onto a SD Card Important, VERIFY that /dev/sdc or sdb is the good SD device) :
+to verify : ls /dev/sd + TAB before insert SD card / and after plugin SD Card. ls /dev/sd + TAB and you will see the device appearing.
+    sudo dd bs=4M if=2017-11-29-raspbian-stretch.img of=/dev/sdc status=progress conv=fsync
+
 ___
    
 Interresting command : 
