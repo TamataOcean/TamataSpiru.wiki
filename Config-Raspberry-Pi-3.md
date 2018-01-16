@@ -145,18 +145,17 @@ Issue ( if getting error message "RTNETLINK answers: Operation not possible due 
     rsn_pairwise=CCMP   
 
 ## Config IpTable & Nat routing. Routing table configuration to route TCP packet from local (wlan1) to internet network (wlan0). __Note__ : Embedded Wifi adapter will get wlan0 interface if no usb wifi card is pluged.
-
+  
 ### Maj sysctl files to enable ip forwarding 
 >     sudo vim /etc/sysctl.conf
     net.ipv4.ip_forward=1
     sudo sh –c “echo 1 > /proc/sys/net/ipv4/ip_forward” 
 
-### Writing on iptables ( Wlan0 connected to Internet(usb key) / Wlan1 Local Lan(RaspiWifi) ) 
+### Writing on iptables ( Wlan0 connected to Internet(usb key) / Wlan1 Local Lan(RaspiWifi)) 
 >     sudo iptables -t nat -A POSTROUTING -o wlan0 -j MASQUERADE 
 >     sudo iptables -A FORWARD -i wlan0 -o wlan1 -m state --state RELATED,ESTABLISHED -j ACCEPT 
 >     sudo iptables -A FORWARD -i wlan1 -o wlan0 -j ACCEPT
 >     sudo sh -c "iptables-save > /etc/iptables.ipv4.nat"
->     sudo apt-get install iptables-persistent
 
 - Getting iptables Info
 >     sudo iptables -t nat -S
@@ -173,6 +172,12 @@ Issue ( if getting error message "RTNETLINK answers: Operation not possible due 
 >     -P OUTPUT ACCEPT
 >     -A FORWARD -i wlan1 -o wlan0 -m state --state RELATED,ESTABLISHED -j ACCEPT
 >     -A FORWARD -i wlan0 -o wlan1 -j ACCEPT  
+
+### Saving Config iptables 
+>     sudo apt-get install iptables-persistent
+( if you change, to update saving : 
+>     iptables-persistent save
+
 
 ## Configuring dnsmasq for local IP allocation
 ### dnsmasq : sudo nano /etc/dnsmasq.conf
