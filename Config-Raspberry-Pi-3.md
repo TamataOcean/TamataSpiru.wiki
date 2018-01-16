@@ -169,6 +169,7 @@ Issue ( if getting error message "RTNETLINK answers: Operation not possible due 
 >     sudo iptables -A FORWARD -i wlan0 -o wlan1 -m state --state RELATED,ESTABLISHED -j ACCEPT 
 >     sudo iptables -A FORWARD -i wlan1 -o wlan0 -j ACCEPT
 >     sudo sh -c "iptables-save > /etc/iptables.ipv4.nat"
+>     sudo apt-get install iptables-persistent
 
 ## Configuring dnsmasq for local IP allocation
 ### dnsmasq : sudo nano /etc/dnsmasq.conf
