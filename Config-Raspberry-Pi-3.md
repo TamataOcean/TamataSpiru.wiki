@@ -100,20 +100,6 @@ Interresting command :
 >     sudo service dnsmasq restart
 - Launch Access Point service   
 >     sudo hostapd /etc/hostapd/hostapd.conf
-- Getting iptables Info
->     sudo iptables -t nat -S
->     - P PREROUTING ACCEPT 
->     - P INPUT ACCEPT
->     - P OUTPUT ACCEPT
->     - P POSTROUTING ACCEPT
->     - A POSTROUTING -o wlan1 -j MASQUERADE
-  
->     sudo iptables -S - Getting status from iptable routing, should see : 
->     -P INPUT ACCEPT
->     -P FORWARD ACCEPT
->     -P OUTPUT ACCEPT
->     -A FORWARD -i wlan1 -o wlan0 -m state --state RELATED,ESTABLISHED -j ACCEPT
->     -A FORWARD -i wlan0 -o wlan1 -j ACCEPT  
   
 Issue ( if getting error message "RTNETLINK answers: Operation not possible due to RF-kill" )
 >     rfkill list all - Getting status from Wifi Access 
@@ -159,17 +145,34 @@ Issue ( if getting error message "RTNETLINK answers: Operation not possible due 
     rsn_pairwise=CCMP   
 
 ## Config IpTable & Nat routing. Routing table configuration to route TCP packet from local (wlan1) to internet network (wlan0). __Note__ : Embedded Wifi adapter will get wlan0 interface if no usb wifi card is pluged.
-###iptables : sudo nano /etc/sysctl.conf
->     
+
+### Maj sysctl files to enable ip forwarding 
+>     sudo vim /etc/sysctl.conf
     net.ipv4.ip_forward=1
     sudo sh –c “echo 1 > /proc/sys/net/ipv4/ip_forward” 
 
-### iptables
+### Writing on iptables ( Wlan0 connected to Internet(usb key) / Wlan1 Local Lan(RaspiWifi) ) 
 >     sudo iptables -t nat -A POSTROUTING -o wlan0 -j MASQUERADE 
 >     sudo iptables -A FORWARD -i wlan0 -o wlan1 -m state --state RELATED,ESTABLISHED -j ACCEPT 
 >     sudo iptables -A FORWARD -i wlan1 -o wlan0 -j ACCEPT
 >     sudo sh -c "iptables-save > /etc/iptables.ipv4.nat"
 >     sudo apt-get install iptables-persistent
+
+- Getting iptables Info
+>     sudo iptables -t nat -S
+>     - P PREROUTING ACCEPT 
+>     - P INPUT ACCEPT
+>     - P OUTPUT ACCEPT
+>     - P POSTROUTING ACCEPT
+>     - A POSTROUTING -o wlan1 -j MASQUERADE
+
+- Getting status from iptable routing, should see :   
+>     sudo iptables -S 
+>     -P INPUT ACCEPT
+>     -P FORWARD ACCEPT
+>     -P OUTPUT ACCEPT
+>     -A FORWARD -i wlan1 -o wlan0 -m state --state RELATED,ESTABLISHED -j ACCEPT
+>     -A FORWARD -i wlan0 -o wlan1 -j ACCEPT  
 
 ## Configuring dnsmasq for local IP allocation
 ### dnsmasq : sudo nano /etc/dnsmasq.conf
