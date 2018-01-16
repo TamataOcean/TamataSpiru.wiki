@@ -120,16 +120,20 @@ Issue ( if getting error message "RTNETLINK answers: Operation not possible due 
     sudo apt-get install hostapd iptables dnsmasq
 
 ## Configure Hostapd programme ( In charge of mounting Local Access Point ) 
-### hostpad : sudo nano /etc/hostapd/hostapd.conf
->     
+### hostpad : 
+>   sudo vi /etc/hostapd/hostapd.conf  
+    
     # Interface name 'wlan0 = Raspberry Wifi card / wlan1 = Usb device connected / eth0 = Ethernet raspberry port'
-    interface=wlan0
+    interface=wlan1
     driver=nl80211
+    ctrl_interface=/var/run/hostapd
+    ctrl_interface_group=0
+    beacon_int=100
     # TO CONFIGURE : SSID Name
     ssid=YourSSID
     # Use the 2.4GHz band
     hw_mode=g
-    channel=3
+    channel=1
     # Accept all MAC addresses
     macaddr_acl=0
     # Use WPA authentication
@@ -143,6 +147,9 @@ Issue ( if getting error message "RTNETLINK answers: Operation not possible due 
     wpa_passphrase=yourpassword
     # Use AES, instead of TKIP
     rsn_pairwise=CCMP   
+    ## Rapberry Pi 3 specific to on board WLAN/WiFi
+    ieee80211n=1 # 802.11n support (Raspberry Pi 3)
+
 
 ## Config IpTable & Nat routing. Routing table configuration to route TCP packet from local (wlan1) to internet network (wlan0). __Note__ : Embedded Wifi adapter will get wlan0 interface if no usb wifi card is pluged.
   
@@ -201,27 +208,29 @@ Using Wlan0 to manage Local Wifi network. You can use eth0 / wlan1 instead.
     address 172.16.10.125
     netmask 255.255.0.0
     gateway 172.16.0.1
+
     ###################
     # Local AP CONFIG #
     ###################
-    allow-hotplug wlan0
-    iface wlan0 inet static
-    address 10.10.0.1
-    netmask 255.255.255.0
-    network 10.10.0.0
-    broadcast 10.10.0.255
-    #    wpa-conf /etc/wpa_supplicant/wpa_supplicant.conf
+    allow-hotplug wlan1
+    iface wlan1 inet static
 
+    address 10.3.141.1
+    netmask 255.255.255.0
+    network 10.3.0.0
+    broadcast 10.3.0.255
+    
     ######################
     # Internet Wifi Conf #
     ######################
-    allow-hotplug wlan1
-    iface wlan1 inet manual
-        address 192.168.1.104
-        netmask 255.255.255.0
-        gateway 192.168.1.254
-        broadcast 192.168.0.255
+    allow-hotplug wlan0
+    iface wlan0 inet dhcp
+    #    address 192.168.1.104
+    #    netmask 255.255.255.0
+    #    gateway 192.168.1.254
+    #    broadcast 192.168.0.255
     wpa-conf /etc/wpa_supplicant/wpa_supplicant.conf
+
     up iptables-restore < /etc/iptables.ipv4.nat
 
 ### Reboot Raspberry + Launch Service :
