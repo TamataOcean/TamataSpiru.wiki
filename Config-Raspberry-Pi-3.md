@@ -229,7 +229,7 @@ Using Wlan0 to manage Local Wifi network. You can use eth0 / wlan1 instead.
     ###################
     # Local AP CONFIG #
     ###################
-    allow-hotplug wlan1
+    allow-hotplug wlan0
     iface wlan0 inet static
 
     address 10.3.141.1
@@ -241,7 +241,7 @@ Using Wlan0 to manage Local Wifi network. You can use eth0 / wlan1 instead.
     # Internet Wifi Conf #
     ######################
     allow-hotplug wlan1
-    iface wlan0 inet dhcp
+    iface wlan1 inet dhcp
     wpa-conf /etc/wpa_supplicant/wpa_supplicant.conf
 
 
