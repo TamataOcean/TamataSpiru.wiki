@@ -68,13 +68,23 @@ ___
      apt-get install mosquitto-clients
 ___
 # Configuring Ntp Service, client & server
-### Install Ntp 
+All procedure describe [here](http://raspberrypi.tomasgreno.cz/ntp-client-and-server.html)
+
+### Install Ntp
 >    sudo apt-get install ntp
 
-### Config 
->    sudo vi /etc/ntp.conf
-Uncomment ligne #server ...
-adding line : server europe.pool.ntp.org 
+### Config
+>    sudo vi /etc/ntp.conf  
+
+Update file with : 
+
+>    server europe.pool.ntp.org  
+>    restrict 10.3.141.0 mask 255.255.0.0  
+>    broadcast 10.3.141.255  
+
+### Restart Service
+>    sudo service ntp restart  
+
  
 
 ___
