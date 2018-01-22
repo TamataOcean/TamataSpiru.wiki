@@ -141,7 +141,7 @@ Issue ( if getting error message "RTNETLINK answers: Operation not possible due 
 >   sudo vi /etc/hostapd/hostapd.conf  
     
     # Interface name 'wlan0 = Raspberry Wifi card / wlan1 = Usb device connected / eth0 = Ethernet raspberry port'
-    interface=wlan1
+    interface=wlan0
     driver=nl80211
     ctrl_interface=/var/run/hostapd
     ctrl_interface_group=0
@@ -176,7 +176,7 @@ Issue ( if getting error message "RTNETLINK answers: Operation not possible due 
     sudo sh –c “echo 1 > /proc/sys/net/ipv4/ip_forward” 
 
 ### Writing on iptables ( Wlan0 connected to Internet(usb key) / Wlan1 Local Lan(RaspiWifi)) 
->     sudo iptables -t nat -A POSTROUTING -o wlan0 -j MASQUERADE 
+>     sudo iptables -t nat -A POSTROUTING -o wlan1 -j MASQUERADE 
 >     sudo iptables -A FORWARD -i wlan0 -o wlan1 -m state --state RELATED,ESTABLISHED -j ACCEPT 
 >     sudo iptables -A FORWARD -i wlan1 -o wlan0 -j ACCEPT
 >     sudo sh -c "iptables-save > /etc/iptables.ipv4.nat"
@@ -230,7 +230,7 @@ Using Wlan0 to manage Local Wifi network. You can use eth0 / wlan1 instead.
     # Local AP CONFIG #
     ###################
     allow-hotplug wlan1
-    iface wlan1 inet static
+    iface wlan0 inet static
 
     address 10.3.141.1
     netmask 255.255.255.0
@@ -240,15 +240,10 @@ Using Wlan0 to manage Local Wifi network. You can use eth0 / wlan1 instead.
     ######################
     # Internet Wifi Conf #
     ######################
-    allow-hotplug wlan0
+    allow-hotplug wlan1
     iface wlan0 inet dhcp
-    #    address 192.168.1.104
-    #    netmask 255.255.255.0
-    #    gateway 192.168.1.254
-    #    broadcast 192.168.0.255
     wpa-conf /etc/wpa_supplicant/wpa_supplicant.conf
 
-    up iptables-restore < /etc/iptables.ipv4.nat
 
 ### Reboot Raspberry + Launch Service :
 >     
