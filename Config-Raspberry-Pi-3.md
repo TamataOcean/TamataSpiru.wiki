@@ -67,8 +67,15 @@ ___
      apt-get install mosquitto 
      apt-get install mosquitto-clients
 ___
-# Set auto Time 
->    sudo apt-get ntpdate 
+# Configuring Ntp Service, client & server
+### Install Ntp 
+>    sudo apt-get install ntp
+
+### Config 
+>    sudo vi /etc/ntp.conf
+Uncomment ligne #server ...
+adding line : server europe.pool.ntp.org 
+ 
 
 ___
 # Save SD Card
