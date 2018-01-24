@@ -247,7 +247,10 @@ Using Wlan0 to manage Local Wifi network. You can use eth0 / wlan1 instead.
 # Local Saved Data with MongoDB 
 ### Install mongoDB : [Procedure Here](http://andyfelong.com/2016/01/mongodb-3-0-9-binaries-for-raspberry-pi-2-jessie/)
 ( config Ok with Raspbian Stretch nov 2017 )
-
+when using "mongo" from terminal, error message : 
+"BadValue Invalid or no user locale set. Please ensure LANG and/or LC_* environment variables are set correctly"
+To correct : 
+>    echo "export LC_ALL=C" >> ~/.bashrc
 
 ### Reboot Raspberry + Launch Service :
 >     
