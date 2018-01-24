@@ -244,21 +244,15 @@ Using Wlan0 to manage Local Wifi network. You can use eth0 / wlan1 instead.
     iface wlan1 inet dhcp
     wpa-conf /etc/wpa_supplicant/wpa_supplicant.conf
 
+# Local Saved Data with MongoDB 
+### Install mongoDB : [Procedure Here](http://andyfelong.com/2016/01/mongodb-3-0-9-binaries-for-raspberry-pi-2-jessie/)
+( config Ok with Raspbian Stretch nov 2017 )
+
 
 ### Reboot Raspberry + Launch Service :
 >     
     sudo service dnsmasq start
     sudo service hostapd start
-
-
-
----- NOT WORKING -------
-sudo sh –c “iptables-save > /etc/iptables.ipv4.nat”
-
----- Not Done ----------
-11. now go back to interfaces and add to the end of the file
-CMD: sudo nano /etc/network/interfaces
-up iptables-restore < /etc/iptables.ipv4.nat    
 
 ## Launch service & Access Point Network
     sudo service dhcpcd restart
