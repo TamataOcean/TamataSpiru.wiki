@@ -1,20 +1,21 @@
 # InfluxDB ( database to sync with Mongo )
-Procedure used on Raspberry pi3 ( Stretch ) : [Install InfluxDB](https://www.circuits.dk/install-grafana-influxdb-raspberry/)
-### Install
+Procedure used on Raspberry pi3 ( Stretch ) : [Install InfluxDB](https://www.circuits.dk/install-grafana-influxdb-raspberry/)  
+
+### Install   
 >      curl -sL https://repos.influxdata.com/influxdb.key | sudo apt-key add -source /etc/os-release
 >      test $VERSION_ID = "8" && echo "deb https://repos.influxdata.com/debian stretch stable" | sudo tee /etc/apt/sources.list.d/influxdb.list
 >      sudo apt-get update && sudo apt-get install influxdb
 
-### Launch
+### Launch  
 >      sudo service influxdb start
 
-### Config
+### Config  
 >      influxd -config /etc/influxdb/influxdb.conf
 >      echo $INFLUXDB_CONFIG_PATH /etc/influxdb/influxdb.conf
 >      influxd
 >      sudo vi /etc/influxdb/influxdb.conf
 
-### Test
+### Test  
 >      influx
 By launching Influx, should appear :
 
