@@ -1,0 +1,43 @@
+# Graphana - viewing mongoDg Data ( 120 Mo ) 
+
+### Install 
+`curl https://bintray.com/user/downloadSubjectPublicKey?username=bintray | sudo apt-key add - `
+`echo "deb https://dl.bintray.com/fg2it/deb stretch main" | sudo tee -a /etc/apt/sources.list.d/grafana.list` 
+`sudo apt-get update `
+`sudo apt-get install grafana `
+
+	Reading package lists... Done 
+	Building dependency tree        
+	Reading state information... Done 
+	The following NEW packages will be installed: 
+	  grafana 
+	0 upgraded, 1 newly installed, 0 to remove and 3 not upgraded. 
+	Need to get 43.1 MB of archives. 
+	After this operation, 112 MB of additional disk space will be used. 
+	Get:1 https://dl.bintray.com/fg2it/deb stretch/main armhf grafana armhf 4.6.3 [43.1 MB] 
+	Fetched 43.1 MB in 3min 51s (186 kB/s)                                                                                                  
+	Selecting previously unselected package grafana.
+	(Reading database ... 128887 files and directories currently installed.)
+	Preparing to unpack .../grafana_4.6.3_armhf.deb ...
+	Unpacking grafana (4.6.3) ...
+	Processing triggers for systemd (232-25+deb9u1) ...
+	Setting up grafana (4.6.3) ...
+	Adding system user `grafana' (UID 118) ...
+	Adding new user `grafana' (UID 118) with group `grafana' ...
+	Not creating home directory `/usr/share/grafana'.
+	
+	### NOT starting on installation, please execute the following statements to configure grafana to start automatically using systemd
+	 sudo /bin/systemctl daemon-reload
+	 sudo /bin/systemctl enable grafana-server
+	
+	### You can start grafana-server by executing
+	 sudo /bin/systemctl start grafana-server
+	Processing triggers for systemd (232-25+deb9u1) ...
+
+
+### Config 
+
+ 
+### Testing  
+ 
+
