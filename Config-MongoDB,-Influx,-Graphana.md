@@ -19,8 +19,16 @@ Procedure used on Raspberry pi3 ( Stretch ) : [Install InfluxDB](https://www.cir
 >      influx
 By launching Influx, should appear :
 
-Connected to http://localhost:8086 version 1.4.2
-InfluxDB shell version: 1.4.2
+Connected to http://localhost:8086 version 1.4.2 
+InfluxDB shell version: 1.4.2 
+>  
+## Usefull Command Prompt 
+[Query Doc Influx](https://docs.influxdata.com/influxdb/v0.8/api/query_language/)
+#### Select last 5 documents from a Serie 
+>      SELECT * FROM jetpack GROUP BY * ORDER BY DESC LIMIT 5 
+>  
+#### delete documents from a Serie 
+>      DELETE FROM `NAME_VIEW`
 >  
 
 # Graphana - viewing mongoDg Data ( 120 Mo ) 
