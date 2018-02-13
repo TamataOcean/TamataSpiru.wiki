@@ -17,6 +17,10 @@ Procedure used on Raspberry pi3 ( Stretch ) : [Install InfluxDB](https://www.cir
 
 ### Test  
 >      influx
+
+### First Database creation ( launch once into influx )
+>      CREATE DATABASE dataspiru 
+
 By launching Influx, should appear :
 
 Connected to http://localhost:8086 version 1.4.2 
