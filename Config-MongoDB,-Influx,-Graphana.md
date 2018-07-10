@@ -33,7 +33,7 @@ InfluxDB shell version: 1.4.2
 >  
 #### delete documents from a Serie 
 >      DELETE FROM `NAME_VIEW`
->  
+>      delete from sensor where TempMC=-127
 
 # Graphana - viewing mongoDg Data ( 120 Mo ) 
 
