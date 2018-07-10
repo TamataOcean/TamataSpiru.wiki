@@ -274,3 +274,11 @@ To correct :
     sudo service dhcpcd restart
     sudo ifdown wlan0; sudo ifup wlan0
     sudo hostapd /etc/hostapd/hostapd.conf
+
+#### Low Consume performance
+
+Edit /etc/rc.local and add the following lines above exit 0:
+# Disable HDMI
+    /usr/bin/tvservice -o
+
+    
