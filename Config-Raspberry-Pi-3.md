@@ -275,10 +275,15 @@ To correct :
     sudo ifdown wlan0; sudo ifup wlan0
     sudo hostapd /etc/hostapd/hostapd.conf
 
-#### Low Consume performance
-
+## Low Consume performance
+### Disable HDMI
 Edit /etc/rc.local and add the following lines above exit 0:
-# Disable HDMI
     /usr/bin/tvservice -o
 
+### ShutOff Leds  ( echo 1 to activate )
+The line below is used to turn off the power LED
+sudo sh -c 'echo 0 > /sys/class/leds/led1/brightness'
+
+The line below is used to turn off the action LED
+sudo sh -c 'echo 0 > /sys/class/leds/led0/brightness'
     
