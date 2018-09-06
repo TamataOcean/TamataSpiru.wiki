@@ -287,3 +287,27 @@ The line below is used to turn off the power LED
 The line below is used to turn off the action LED 
     sudo sh -c 'echo 0 > /sys/class/leds/led0/brightness'
     
+
+Adding service 
+
+https://www.dexterindustries.com/howto/run-a-program-on-your-raspberry-pi-at-startup/
+
+Create Service File onto
+sudo vi /lib/systemd/system/sample.service
+
+Add following text
+
+Add in the following text :
+
+ [Unit]
+ Description=My Sample Service
+ After=multi-user.target
+ [Service]
+ Type=idle
+ ExecStart=/usr/bin/node /home/pirate/code/systools/save_data.js
+
+ [Install]
+ WantedBy=multi-user.target
+
+sudo systemctl daemon-reload
+sudo systemctl enable sample.service
