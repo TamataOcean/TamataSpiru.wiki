@@ -27,6 +27,13 @@ Note: This project is a prototype in development progress
 - Log activities
 ![Scheduling](https://github.com/TamataOcean/TamataSpiru/blob/master/img/ScreenshotSched.png)
 
+## Buy us a beer!
+
+This FLOSS software is funded by donations only. Please support us to maintain and further improve it!
+
+<a href="https://liberapay.com/TamataOcean/donate"><img alt="Donate using Liberapay" src="https://yt3.ggpht.com/a-/AN66SAwk7HdDphzahDTgZ9DnKZ1QJ33-Q9cSCR_VFA=s240-mo-c-c0xffffffff-rj-k-no"></a>
+
+
 
 Much more information about the self-sufficienty challenge : [TamataOcean](http://tamataocean.com)
 ![Spirulina](http://www.instagram.com/p/BMZTiTgjaxw/?taken-by=tamataocean)  
