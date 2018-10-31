@@ -1,5 +1,5 @@
-Writing service script for Spiru
-Into : /lib/systemd/system 
+# Writing service script for Spiru
+## Into : /lib/systemd/system 
 
      [Unit]
       Description=TamataSpiru
@@ -12,8 +12,8 @@ Into : /lib/systemd/system
       [Install]
       WantedBy=multi-user.target
 
-Declare service 
-     sudo systemctl enable tamata_spiru.service
+## Declare service  
+      sudo systemctl enable tamata_spiru.service  
 
-Start service
-     sudo systemctl start tamata_spiru.service
+## Start service  
+      sudo systemctl start tamata_spiru.service  
