@@ -8,6 +8,8 @@
 
 -- [CoolBoard Architecture Design](https://github.com/TamataOcean/TamataSpiru/wiki/CoolCo-Architecture-Design)     
 
+-- [Adding service to save Data](https://github.com/TamataOcean/TamataSpiru/wiki/Adding-Service-to-start-automatically)
+
 #### Design
 
 -- [Design Application](https://github.com/TamataOcean/TamataSpiru/wiki/TamataSpiru-Design-App)
