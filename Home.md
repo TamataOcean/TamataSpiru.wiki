@@ -1,4 +1,4 @@
-#TamataSpiru - DIY Project to make growing Spirulina #
+# TamataSpiru - DIY Project to make growing Spirulina #
 Note: This project is a prototype in development progress
 
 ![Spiruline Data](https://github.com/TamataOcean/TamataSpiru/blob/master/img/KitSPiru1.jpg)
