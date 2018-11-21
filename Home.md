@@ -9,7 +9,7 @@ Note: This project is a prototype in development progress
 - Movment (Air bubler)  
 
   
-## Data Collecting from sensors.
+## Data Collecting from sensors. ( using Graphana for dashboard )
 
 ![Spiruline Data](https://github.com/TamataOcean/TamataSpiru/blob/master/img/DataSpiru.png)
 
