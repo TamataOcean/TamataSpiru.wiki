@@ -35,7 +35,7 @@ InfluxDB shell version: 1.4.2
 >      DELETE FROM `NAME_VIEW`
 >      delete from sensor where TempMC=-127
 
-# Graphana - viewing mongoDg Data ( 120 Mo ) 
+# Graphana - viewing InfluxDB Data ( 120 Mo ) 
 
 ### Install 
 >      curl https://bintray.com/user/downloadSubjectPublicKey?username=bintray | sudo apt-key add -
