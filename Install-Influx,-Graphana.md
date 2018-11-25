@@ -1,4 +1,4 @@
-# InfluxDB ( database to sync with Mongo )
+# InfluxDB database
 Procedure used on Raspberry pi3 ( Stretch ) : [Install InfluxDB](https://www.circuits.dk/install-grafana-influxdb-raspberry/)  
 
 ### Install   
