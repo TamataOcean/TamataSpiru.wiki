@@ -29,7 +29,8 @@ InfluxDB shell version: 1.4.2
 ## Usefull Command Prompt 
 [Query Doc Influx](https://docs.influxdata.com/influxdb/v0.8/api/query_language/)
 #### Select last 5 documents from a Serie 
->      SELECT * FROM jetpack GROUP BY * ORDER BY DESC LIMIT 5 
+>      use 'database name'
+>      SELECT * FROM sensor GROUP BY * ORDER BY DESC LIMIT 5 
 >  
 #### delete documents from a Serie 
 >      DELETE FROM `NAME_VIEW`
