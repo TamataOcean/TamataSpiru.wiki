@@ -194,6 +194,12 @@ Issue ( if getting error message "RTNETLINK answers: Operation not possible due 
 >     sudo iptables -A FORWARD -i wlan1 -o wlan0 -j ACCEPT
 >     sudo sh -c "iptables-save > /etc/iptables.ipv4.nat"
 
+### Wlan0 AP Local network - Wlan1 Internet Access 
+>     sudo iptables -t nat -A POSTROUTING -o wlan0 -j MASQUERADE 
+>     sudo iptables -A FORWARD -i wlan1 -o wlan0 -m state --state RELATED,ESTABLISHED -j ACCEPT 
+>     sudo iptables -A FORWARD -i wlan0 -o wlan1 -j ACCEPT
+
+
 - Getting iptables Info
 >     sudo iptables -t nat -S
 >     - P PREROUTING ACCEPT 
