@@ -2,7 +2,7 @@
 #### Config
 -- [Raspi Config](https://github.com/TamataOcean/TamataSpiru/wiki/Config-Raspberry-Pi-3)
 
--- [Influx Grapahana Installation](https://github.com/TamataOcean/TamataSpiru/wiki/Install-Influx,-Graphana) 
+-- [Influx / Grafana Installation](https://github.com/TamataOcean/TamataSpiru/wiki/Install-Influx,-Graphana) 
    
 -- [CoolBoard and Arduino Config](https://github.com/TamataOcean/TamataSpiru/wiki/Config-:-Cool-Arduino)     
 
