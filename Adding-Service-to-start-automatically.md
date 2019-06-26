@@ -6,8 +6,9 @@
       After=multi-user.target
 
       [Service]
-      Type=idle
-      ExecStart=/usr/bin/node /home/pirate/code/systools/save_data.js
+      WorkingDirectory=/home/pirate/code/systools
+      ExecStart=/usr/bin/node save_data.js
+      Restart=on-failure
 
       [Install]
       WantedBy=multi-user.target
