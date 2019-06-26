@@ -18,3 +18,6 @@
 
 ## Start service  
       sudo systemctl start tamata_spiru.service  
+
+## Log Service
+      sudo journalctl -u tamata_spiru.service 
