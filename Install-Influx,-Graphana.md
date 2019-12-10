@@ -55,6 +55,18 @@ InfluxDB shell version: 1.4.2
 >      delete from sensor where TempMC=-127
 
 # Graphana - viewing InfluxDB Data ( 120 Mo ) 
+### Install on Raspi4 ( Buster )
+     echo "deb https://packages.grafana.com/oss/deb stable main" | sudo tee /etc/apt/sources.list.d/grafana.list
+     wget -q -O - https://packages.grafana.com/gpg.key | sudo apt-key add -
+     sudo apt-get update
+     sudo apt-get upgrade
+     sudo apt-get install apt-transport-https
+     sudo apt-get install grafana
+     sudo update-rc.d grafana defaults
+
+     sudo systemctl daemon-reload
+     sudo systemctl enable grafana.service
+     sudo systemctl start grafana-server
 
 ### Install 
 >      curl https://bintray.com/user/downloadSubjectPublicKey?username=bintray | sudo apt-key add -
