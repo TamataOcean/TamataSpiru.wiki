@@ -55,7 +55,10 @@ ___
 # Install NODEJS / NPM
 #### NodeJs ( Version = )  
 >     curl -sL https://deb.nodesource.com/setup_7.x | sudo -E bash -  
->     sudo apt install nodejs  
+>     sudo apt install nodejs 
+
+## Note for Node version 12.13.1, pb with Serialport librarie, issue correct with [this process](https://github.com/serialport/node-serialport/issues/1910#issuecomment-524949720)
+  
 #### NPM Package Install 'V.O.O1'
 If problem with proxy config
 >     npm config set registry http://registry.npmjs.org/ --global
