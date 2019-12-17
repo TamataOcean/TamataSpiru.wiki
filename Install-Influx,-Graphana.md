@@ -54,6 +54,15 @@ InfluxDB shell version: 1.4.2
 >      DELETE FROM `NAME_VIEW`
 >      delete from sensor where TempMC=-127
 
+#### Backup database 
+edit 
+>     /etc/influxdb/influxdb.conf
+>     uncomment the bind-address configuration setting on the remote node.
+>     Update the bind-address value to <remote-node-IP>:8088
+>     Provide the IP address and port to the -host parameter when you run commands.
+Example
+>     $ influxd backup -portable -database mydatabase -host <remote-node-IP>:8088 /tmp/mysnapshot
+
 # Graphana - viewing InfluxDB Data ( 120 Mo ) 
 ### Install on Raspi4 ( Buster )
      echo "deb https://packages.grafana.com/oss/deb stable main" | sudo tee /etc/apt/sources.list.d/grafana.list
