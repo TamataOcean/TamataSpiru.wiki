@@ -63,6 +63,11 @@ edit
 Example
 >     $ influxd backup -portable -database mydatabase -host <remote-node-IP>:8088 /tmp/mysnapshot
 
+#### Restore database 
+To restore only the database (the database must not exist):
+>.    influxd restore -portable -db dataname path-to-backup
+
+
 # Graphana - viewing InfluxDB Data ( 120 Mo ) 
 ### Install on Raspi4 ( Buster )
      echo "deb https://packages.grafana.com/oss/deb stable main" | sudo tee /etc/apt/sources.list.d/grafana.list
