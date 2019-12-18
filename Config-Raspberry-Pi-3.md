@@ -266,6 +266,13 @@ Using Wlan0 to manage Local Wifi network. You can use eth0 / wlan1 instead.
     iface wlan1 inet dhcp
     wpa-conf /etc/wpa_supplicant/wpa_supplicant.conf
 
+## Define wpa_supplicant password ( mode op [here](https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md) )
+sudo nano /etc/wpa_supplicant/wpa_supplicant.conf 
+>     network={
+>     ssid="testing"
+>     psk="testingPassword"
+>     }
+
 # Local Saved Data with MongoDB 
 ### Install mongoDB : [Procedure Here](http://andyfelong.com/2016/01/mongodb-3-0-9-binaries-for-raspberry-pi-2-jessie/)
 ( config Ok with Raspbian Stretch nov 2017 )
