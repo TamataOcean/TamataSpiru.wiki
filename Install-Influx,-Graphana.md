@@ -68,7 +68,7 @@ To restore only the database (the database must not exist):
 >.    influxd restore -portable -db dataname path-to-backup
 
 
-# Graphana - viewing InfluxDB Data ( 120 Mo ) 
+# Grafana - viewing InfluxDB Data ( 120 Mo ) 
 ### Install on Raspi4 ( Buster )
      echo "deb https://packages.grafana.com/oss/deb stable main" | sudo tee /etc/apt/sources.list.d/grafana.list
      wget -q -O - https://packages.grafana.com/gpg.key | sudo apt-key add -
