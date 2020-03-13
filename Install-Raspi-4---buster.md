@@ -38,6 +38,26 @@ InfluxDB default configuration file is located under /etc/influxdb/influxdb.conf
      sudo apt-get update 
      sudo apt-get install -y mosquitto
      sudo apt-get install -y mosquitto-clients
+     cd
 
 # INSTALL NodeJS
+    curl -sL https://deb.nodesource.com/setup_10.x | sudo bash -
+    sudo apt-get install -y nodejs
 
+# INSTALL Systools service for BME280
+    cd
+    mkdir code
+    cd code/
+    git clone https://github.com/TamataOcean/esp32Bme280.git
+    cd esp32Bme280/systools/
+    npm install
+    cd
+
+## Annexes for NodeJS
+     sudo apt-get install -y nodejs
+## You may also need development tools to build native addons:
+     sudo apt-get install gcc g++ make
+## To install the Yarn package manager, run:
+     curl -sL https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
+     echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
+     sudo apt-get update && sudo apt-get install yarn
