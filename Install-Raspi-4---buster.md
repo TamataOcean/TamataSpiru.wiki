@@ -27,7 +27,7 @@ InfluxDB default configuration file is located under /etc/influxdb/influxdb.conf
     sudo systemctl enable grafana.service
     sudo systemctl start grafana-server
 
-# INSTALL Mosquitto Server & Client Install
+# Install Mosquitto Server & Client Install
 
 >     
      sudo apt-get install -y mosquitto
@@ -41,11 +41,11 @@ InfluxDB default configuration file is located under /etc/influxdb/influxdb.conf
      sudo apt-get install -y mosquitto-clients
      cd
 
-# INSTALL NodeJS
+# Install NodeJS
     curl -sL https://deb.nodesource.com/setup_10.x | sudo bash -
     sudo apt-get install -y nodejs
 
-# INSTALL Systools service for BME280
+# Install Systools service for BME280
     cd
     mkdir code
     cd code/
