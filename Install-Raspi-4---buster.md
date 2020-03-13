@@ -1,3 +1,12 @@
+# Install Access Point with Hostapd & dnsmasq
+
+sudo -s
+mkdir /home/pi/code
+cd /home/pi/code
+    wget -P /home/pi/code https://raw.githubusercontent.com/TamataOcean/rpi_wifi_direct/master/raspberry_pi4/install_wifi_direct.sh
+    chmod +x /home/pi/code/install_wifi_direct.sh
+    bash -x /home/pi/code/install_wifi_direct.sh
+
 # Install InfluxDB on Raspi 4 ( Buster ) : [Source here](https://computingforgeeks.com/install-influxdb-on-debian-10-buster-linux/)
 #### Add InfluxDB APT repository.
      sudo apt update
