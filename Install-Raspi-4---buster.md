@@ -19,6 +19,7 @@ InfluxDB default configuration file is located under /etc/influxdb/influxdb.conf
 >
     echo "deb https://packages.grafana.com/oss/deb stable main" | sudo tee /etc/apt/sources.list.d/grafana.list
     wget -q -O - https://packages.grafana.com/gpg.key | sudo apt-key add -
+    sudo apt-get update
     sudo apt-get install apt-transport-https
     sudo apt-get install -y grafana
     sudo update-rc.d grafana defaults
