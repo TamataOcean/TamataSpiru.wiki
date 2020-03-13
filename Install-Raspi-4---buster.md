@@ -1,8 +1,8 @@
 # Install Access Point with Hostapd & dnsmasq
 
-sudo -s
-mkdir /home/pi/code
-cd /home/pi/code
+    sudo -s
+    mkdir /home/pi/code
+    cd /home/pi/code
     wget -P /home/pi/code https://raw.githubusercontent.com/TamataOcean/rpi_wifi_direct/master/raspberry_pi4/install_wifi_direct.sh
     chmod +x /home/pi/code/install_wifi_direct.sh
     bash -x /home/pi/code/install_wifi_direct.sh
