@@ -1,5 +1,6 @@
 ### [Tamata Spiru Project](https://github.com/TamataOcean/TamataSpiru/wiki)
 #### Config
+-- [Install Raspi Buster](https://github.com/TamataOcean/TamataSpiru/wiki/Install-Raspi-4---buster)
 -- [Raspi Config](https://github.com/TamataOcean/TamataSpiru/wiki/Config-Raspberry-Pi-3)
 
 -- [Influx / Grafana Installation](https://github.com/TamataOcean/TamataSpiru/wiki/Install-Influx,-Graphana) 
