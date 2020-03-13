@@ -34,6 +34,8 @@ InfluxDB default configuration file is located under /etc/influxdb/influxdb.conf
     sudo update-rc.d grafana defaults
     sudo systemctl daemon-reload
     sudo systemctl enable grafana.service
+    sudo systemctl unmask grafana
+    sudo systemctl enable grafana-server
     sudo systemctl start grafana-server
 
 # Install Mosquitto Server & Client Install
