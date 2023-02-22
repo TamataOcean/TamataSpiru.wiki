@@ -12,7 +12,7 @@
      sudo apt update
      sudo apt install -y gnupg2 curl wget
      wget -qO- https://repos.influxdata.com/influxdb.key | sudo apt-key add -
-     echo "deb https://repos.influxdata.com/debian buster stable" | sudo tee /etc/apt/sources.list.d/influxdb.list
+     echo "deb https://repos.influxdata.com/debian bulleye stable" | sudo tee /etc/apt/sources.list.d/influxdb.list
 
 #### Once the repository is added, install InfluxDB on Debian 10 (Buster) Linux:
      sudo apt update
